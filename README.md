@@ -1,6 +1,6 @@
 # Julia Machine Learning Labs
 
-Learn how regression and classification work by building models with Julia's standard library, then see how Knet handles gradients and optimizer updates. The notebooks include executed cells, plots, and exercises. All examples run on a CPU.
+Learn Julia and neural networks together. Start with arrays and broadcasting, build a perceptron, and write and verify a complete backward pass. The Knet track adapts machine-learning work from my postdoctoral research into teaching examples. The notebooks include executed cells, plots, and exercises, and all examples run on a CPU.
 
 ## Track 1 · Julia from Scratch
 
@@ -8,8 +8,12 @@ These lessons use Julia's standard library and local visualization code. They we
 
 | Lesson | What you build |
 | --- | --- |
-| [Nonlinear regression](julia-from-scratch/01-nonlinear-regression.ipynb) | Compare a straight line and a degree-five polynomial on noisy, curved data. |
-| [Softmax classification](julia-from-scratch/02-softmax-classification.ipynb) | Learn a three-class classifier by writing the gradients yourself. Plot its decision regions and inspect held-out mistakes. |
+| [1. Julia for machine learning](julia-from-scratch/01-julia-for-machine-learning.ipynb) | Compare indexing, broadcasting, and matrix multiplication with Python and NumPy. |
+| [2. A perceptron](julia-from-scratch/02-perceptron.ipynb) | Train a single neuron to solve AND and OR. Plot its boundaries and see why XOR requires more. |
+| [3. Gradients and gradient descent](julia-from-scratch/03-gradients-and-gradient-descent.ipynb) | Derive a squared-error gradient, verify it by finite differences, and fit a weight. |
+| [4. Backpropagation and XOR](julia-from-scratch/04-backpropagation-xor.ipynb) | Derive and verify the gradients of a two-layer network, then train it to solve XOR. |
+| [5. Nonlinear regression](julia-from-scratch/05-nonlinear-regression.ipynb) | Compare a straight line and a degree-five polynomial on noisy, curved data. |
+| [6. Softmax classification](julia-from-scratch/06-softmax-classification.ipynb) | Write the gradients for a three-class classifier and plot its decision regions. |
 
 ## Track 2 · Knet
 

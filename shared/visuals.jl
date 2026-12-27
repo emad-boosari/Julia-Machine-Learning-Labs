@@ -138,3 +138,57 @@ function class_regions(x, y; predict=nothing, bounds=x)
         predict === nothing || label(io, 380, 381, "Dark outlines: mistakes")
     end
 end
+
+function loss_plot(losses; title="Loss during training")
+    xmax = max(1, length(losses) - 1)
+    ymax = max(eps(Float64), maximum(losses)) * 1.05
+    sx(i) = 65 + 500 * i / xmax
+    sy(v) = 265 - 190 * v / ymax
+    figure(620, 320, title) do io
+        for value in range(0, ymax; length=5)
+            y = sy(value)
+            println(io, """<path d="M65 $y H565" stroke="#d3dfed"/>""")
+            label(io, 58, y + 4, round(value; digits=2); anchor="end")
+        end
+        stride = max(1, cld(length(losses), 300))
+        indices = unique(vcat(1:stride:length(losses), length(losses)))
+        points = join(("$(sx(i-1)),$(sy(losses[i]))" for i in indices), " ")
+        println(io, """<polyline points="$points" fill="none" stroke="#2464a7" stroke-width="2.5"/>""")
+        label(io, 22, 57, "Loss")
+        label(io, 65, 286, "0"; anchor="middle")
+        label(io, 565, 286, xmax; anchor="middle")
+        label(io, 315, 307, "Update step"; anchor="middle")
+    end
+end
+
+function binary_regions(x, y, predict; title="Binary classifier")
+    colors = ("#2764a5", "#a74021")
+    sx(v) = 72 + 350 * (v + 0.2) / 1.4
+    sy(v) = 310 - 245 * (v + 0.2) / 1.4
+    figure(500, 372, title) do io
+        grid = range(-0.2, 1.2; length=41)
+        centers = (grid[1:end-1] + grid[2:end]) ./ 2
+        points = hcat(([a, b] for b in centers for a in centers)...)
+        region = predict(points)
+        for j in 1:40, i in 1:40
+            color = colors[1 + region[(j-1)*40+i]]
+            println(io, """<rect x="$(sx(grid[i]))" y="$(sy(grid[j+1]))" width="8.78" height="6.15" fill="$color" opacity="0.16"/>""")
+        end
+        guesses = predict(x)
+        for i in eachindex(y)
+            color = colors[1 + y[i]]
+            matched = guesses[i] == y[i]
+            border = matched ? "white" : "#18283e"
+            println(io, """<circle cx="$(sx(x[1,i]))" cy="$(sy(x[2,i]))" r="8" fill="$color" stroke="$border" stroke-width="2.5"/>""")
+        end
+        for tick in 0:1
+            label(io, sx(tick), 328, tick; anchor="middle")
+            label(io, 58, sy(tick)+4, tick; anchor="end")
+        end
+        label(io, 20, 61, "Input 2")
+        label(io, 247, 350, "Input 1"; anchor="middle")
+        label(io, 36, 363, "Blue: class 0"; color=colors[1], size=11)
+        label(io, 160, 363, "Orange: class 1"; color=colors[2], size=11)
+        label(io, 306, 363, "Dark outlines: mistakes"; size=11)
+    end
+end
