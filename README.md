@@ -2,13 +2,26 @@
 
 A short introductory course based on machine-learning experiments from my postdoctoral research. The lessons use ordinary Julia arrays and run on a CPU.
 
-## Setup
+## Install Julia and Knet
 
-Use Julia 1.8.5 for this project. Knet 1.4 has legacy CUDA dependencies that could not be resolved on Julia 1.12, even for CPU examples. The checked-in manifest pins Knet 1.4.10, JLD2 0.4.55, MLDatasets 0.7.22, and their dependencies. Run from the repository root.
+Use Julia 1.8.5 for this project. Knet 1.4 has legacy CUDA dependencies that could not be resolved on Julia 1.12, even for CPU examples. The checked-in manifest pins Knet 1.4.10, JLD2 0.4.55, MLDatasets 0.7.22, and their dependencies. Install [Julia 1.8.5](https://julialang.org/downloads/oldreleases/) and run from the repository root.
+
+From a fresh checkout, this command installs Knet and the other course packages at the versions recorded in the manifest. Use this method for the notebooks.
 
 ```sh
 julia --project=. -e "using Pkg; Pkg.instantiate()"
 ```
+
+To install Knet 1.4.10 for a different project, start Julia 1.8.5 and enter these commands in the Julia REPL. Julia creates the project at the path you supply to activate.
+
+```julia
+import Pkg
+Pkg.activate("my-knet-project")
+Pkg.add(Pkg.PackageSpec(name="Knet", version="1.4.10"))
+using Knet
+```
+
+See the [official Knet installation guide](https://denizyuret.github.io/Knet.jl/latest/install/) for more details.
 
 ## Jupyter notebooks
 
