@@ -15,6 +15,14 @@ These lessons use Julia's standard library and local visualization code. They we
 | [5. Nonlinear regression](julia-from-scratch/05-nonlinear-regression.ipynb) | Compare a straight line and a degree-five polynomial on noisy, curved data. |
 | [6. Softmax classification](julia-from-scratch/06-softmax-classification.ipynb) | Write the gradients for a three-class classifier and plot its decision regions. |
 
+## Bridge lab · AutoGrad.jl
+
+[From hand-written backpropagation to AutoGrad.jl](autograd/01-autograd-xor.ipynb) reuses the XOR network from lesson four. It checks automatic derivatives against the manual gradients, then trains with a hand-written update loop. The standalone AutoGrad project was tested with AutoGrad 1.2.5 on Julia 1.12.4 and does not require Knet. The notebook activates its own project. To install the pinned dependencies ahead of time, run from the repository root:
+
+```sh
+julia --project=autograd -e "using Pkg; Pkg.instantiate()"
+```
+
 ## Track 2 · Knet
 
 | Lesson | What you build |
