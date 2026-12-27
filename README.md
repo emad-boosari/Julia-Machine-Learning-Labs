@@ -29,6 +29,8 @@ See the [official Knet installation guide](https://denizyuret.github.io/Knet.jl/
 2. [Reduced 7×7 MNIST](notebooks/02-reduced-mnist.ipynb)
 3. [Standard MNIST](notebooks/03-standard-mnist.ipynb)
 
+The notebooks include saved outputs from real runs. You can browse the input images, fitted regression line, test accuracy charts, and examples of correct and incorrect digit predictions directly on GitHub.
+
 To run the notebooks, start Julia 1.8.5 outside the course environment and register its Jupyter kernel once.
 
 ```julia
