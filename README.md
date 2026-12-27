@@ -10,6 +10,24 @@ Use Julia 1.8.5 for this project. Knet 1.4 has legacy CUDA dependencies that cou
 julia --project=. -e "using Pkg; Pkg.instantiate()"
 ```
 
+## Jupyter notebooks
+
+1. [Linear regression](notebooks/01-linear-regression.ipynb)
+2. [Reduced 7×7 MNIST](notebooks/02-reduced-mnist.ipynb)
+3. [Standard MNIST](notebooks/03-standard-mnist.ipynb)
+
+To run the notebooks, start Julia 1.8.5 outside the course environment and register its Jupyter kernel once.
+
+```julia
+import Pkg
+Pkg.activate()
+Pkg.add("IJulia")
+using IJulia
+IJulia.installkernel("Julia Knet", "--project=@."; specname="julia-knet-1.8")
+```
+
+Open the notebooks from this checkout in Jupyter. Each notebook activates the course project in its first code cell.
+
 ## 1. Predict a number with linear regression
 
 ```sh
