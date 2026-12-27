@@ -1,15 +1,15 @@
-﻿# Julia Machine Learning Labs
+# Julia Machine Learning Labs
 
 Learn how regression and classification work by building models with Julia's standard library, then see how Knet handles gradients and optimizer updates. The notebooks include executed cells, plots, and exercises. All examples run on a CPU.
 
-## Track 1 · Pure Julia
+## Track 1 · Julia from Scratch
 
 These lessons use Julia's standard library and local visualization code. They were run on Julia 1.12.4. Use a Julia Jupyter kernel to open them, or read the saved results on GitHub.
 
 | Lesson | What you build |
 | --- | --- |
-| [Nonlinear regression](pure-julia/01-nonlinear-regression.ipynb) | Compare a straight line and a degree-five polynomial on noisy, curved data. |
-| [Softmax classification](pure-julia/02-softmax-classification.ipynb) | Learn a three-class classifier by writing the gradients yourself. Plot its decision regions and inspect held-out mistakes. |
+| [Nonlinear regression](julia-from-scratch/01-nonlinear-regression.ipynb) | Compare a straight line and a degree-five polynomial on noisy, curved data. |
+| [Softmax classification](julia-from-scratch/02-softmax-classification.ipynb) | Learn a three-class classifier by writing the gradients yourself. Plot its decision regions and inspect held-out mistakes. |
 
 ## Track 2 · Knet
 
@@ -34,7 +34,7 @@ Pkg.add("IJulia")
 using IJulia
 ```
 
-Select your Julia kernel for the Pure Julia track. No machine-learning packages are required for those lessons.
+Select your Julia kernel for the Julia from Scratch track. No machine-learning packages are required for those lessons.
 
 ### Install Knet for this course
 
