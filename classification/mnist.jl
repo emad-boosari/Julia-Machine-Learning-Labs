@@ -28,4 +28,7 @@ function train_digits(xtrain, ytrain, xtest, ytest; epochs=5, architecture="line
     end
     @printf("Train accuracy: %.2f%%\n", 100 * accuracy(model(xtrain), ytrain))
     @printf("Test accuracy:  %.2f%%\n", 100 * accuracy(model(xtest), ytest))
+    return model
 end
+
+predict_digits(model, images) = [argmax(scores) for scores in eachcol(model(images))]
